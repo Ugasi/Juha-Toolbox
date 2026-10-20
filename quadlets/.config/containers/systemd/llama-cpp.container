@@ -9,10 +9,7 @@ PublishPort=8080:8080
 Volume=%h/models:/models:ro
 AddDevice=nvidia.com/gpu=all
 SecurityLabelDisable=true
-Exec=-m /models/qwen2.5-coder-7b-instruct-q4_k_m.gguf --host 0.0.0.0 --port 8080 -c 4096 -ngl 99
-# hf download Qwen/Qwen2.5-Coder-7B-Instruct-GGUF \
-#  qwen2.5-coder-7b-instruct-q4_k_m.gguf \
-#  --local-dir ~/models
+Exec=-m /models/qwen2.5-coder-14b/qwen2.5-coder-14b-instruct-q4_k_m.gguf --host 0.0.0.0 --port 8080 -c 4096 -ngl 99
 
 [Service]
 Restart=on-failure
