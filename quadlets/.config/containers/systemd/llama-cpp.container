@@ -12,7 +12,7 @@ SecurityLabelDisable=true
 Exec=-m /models/qwen2.5-coder-7b/qwen2.5-coder-7b-instruct-q4_k_m.gguf --host 0.0.0.0 --port 8080 -c 8192 -n 4096 -ngl 99
 
 [Service]
-Restart=on-failure
+#Restart=on-failure
 TimeoutStartSec=900
 
 [Install]
