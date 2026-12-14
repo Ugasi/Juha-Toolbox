@@ -9,7 +9,7 @@ PublishPort=8080:8080
 Volume=%h/models:/models:ro
 AddDevice=nvidia.com/gpu=all
 SecurityLabelDisable=true
-Exec=-m /models/qwen3.5-9b/Qwen3.5-9B-Q4_K_M.gguf --host 0.0.0.0 --port 8080 -c 65536 -n 4096 -ngl 40 --jinja
+Exec=--ctx-size 65536 --moe-cache-mib 2048 --moe-cache-cpu-share 0 --threads 8 --batch-size 2048 --ubatch-size 256 --flash-attn on --cache-type-k q8_0 --cache-type-v q4_0 --parallel 1 --temp 0.6 --top-p 0.95 --top-k 20 --min-p 0.05 --load-mode none --jinja --threads-batch 12 --fit on --fit-target 512 --reasoning-effort high --reasoning-preserve --reasoning-budget 16384 -m /models/qwen4/UD-Q2_K_XL/Qwen4-35B-A3B-UD-Q2_K_XL-00001-of-00002.gguf --mmproj /models/qwen4/mmproj-F32.gguf --no-mmproj-offload
 
 [Service]
 #Restart=on-failure
